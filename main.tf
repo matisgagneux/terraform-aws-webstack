@@ -32,11 +32,11 @@ resource "aws_security_group" "alb" {
 # Instances : port 80 seulement depuis l'ALB, pas de SSH
 resource "aws_security_group" "web" {
   name        = "${local.name}-web"
-  description = "Instances web - HTTP depuis l'ALB uniquement"
+  description = "Instances web - HTTP depuis le load balancer uniquement"
   vpc_id      = var.vpc_id
 
   ingress {
-    description     = "HTTP depuis l'ALB"
+    description     = "HTTP depuis le load balancer"
     from_port       = 80
     to_port         = 80
     protocol        = "tcp"
