@@ -134,7 +134,9 @@ resource "aws_lb_listener" "http" {
 # --- Auto Scaling Group ---
 
 resource "aws_autoscaling_group" "web" {
-  name                = "${local.name}-asg"
+  # Nouvelle version du Launch Template = nouvel ASG, créé avant de détruire l ancien
+  # (instance refresh interdit dans le Learner Lab)
+  name                = "${local.name}-asg-v${aws_launch_template.web.latest_version}"
   vpc_zone_identifier = var.subnet_ids
   min_size            = var.min_size
   max_size            = var.max_size
@@ -145,22 +147,21 @@ resource "aws_autoscaling_group" "web" {
   health_check_type         = "ELB"
   health_check_grace_period = 120
 
+  # Terraform attend que les nouvelles instances soient saines derrière l ALB
+  min_elb_capacity = var.min_size
+
   launch_template {
     id      = aws_launch_template.web.id
     version = aws_launch_template.web.latest_version
-  }
-
-  # Nouvelle version du Launch Template = remplacement progressif des instances
-  instance_refresh {
-    strategy = "Rolling"
-    preferences {
-      min_healthy_percentage = 50
-    }
   }
 
   tag {
     key                 = "Name"
     value               = "${local.name}-web"
     propagate_at_launch = true
+  }
+
+  lifecycle {
+    create_before_destroy = true
   }
 }

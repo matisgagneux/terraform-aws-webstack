@@ -14,7 +14,7 @@ Appelé par [soutenance-novasphere-infra](https://github.com/matisgagneux/souten
 | `aws_lb.web` | ALB public sur 2 zones |
 | `aws_lb_target_group.web` | Contrôle de santé HTTP 200 sur `/` |
 | `aws_lb_listener.http` | Port 80 vers le target group |
-| `aws_autoscaling_group.web` | 2 instances minimum, contrôle de santé `ELB`, remplacement progressif |
+| `aws_autoscaling_group.web` | 2 instances minimum, contrôle de santé `ELB` ; nouvel ASG créé avant destruction de l ancien à chaque version du Launch Template |
 
 ## Utilisation
 
@@ -95,3 +95,4 @@ On ne modifie jamais un tag publié : chaque changement donne un nouveau tag.
 | `v1.0.1` | Descriptions de Security Groups sans apostrophe (refusée par l'API AWS) |
 | `v1.1.0` | Tests `terraform test`, workflow de tests, README |
 | `v1.2.0` | Variable `status_message` affichée sur la page, avec validation et test |
+| `v1.2.1` | Instance refresh remplacé par un nouvel ASG en create_before_destroy (StartInstanceRefresh interdit dans le Learner Lab) |
