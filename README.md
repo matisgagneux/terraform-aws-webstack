@@ -48,6 +48,7 @@ Le module ne déclare **pas** de bloc `provider` : la région et les tags vienne
 | `min_size` | number | `2` | au moins 2 |
 | `max_size` | number | `4` | |
 | `desired_capacity` | number | `2` | |
+| `status_message` | string | `Tous les services sont opérationnels` | 1 à 100 caractères, sans $ ` < > ni antislash |
 
 ## Outputs
 
@@ -93,3 +94,4 @@ On ne modifie jamais un tag publié : chaque changement donne un nouveau tag.
 | `v1.0.0` | Première version |
 | `v1.0.1` | Descriptions de Security Groups sans apostrophe (refusée par l'API AWS) |
 | `v1.1.0` | Tests `terraform test`, workflow de tests, README |
+| `v1.2.0` | Variable `status_message` affichée sur la page, avec validation et test |

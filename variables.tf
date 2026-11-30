@@ -66,3 +66,14 @@ variable "desired_capacity" {
   type        = number
   default     = 2
 }
+
+variable "status_message" {
+  description = "Message de statut affiché sur la page"
+  type        = string
+  default     = "Tous les services sont opérationnels"
+
+  validation {
+    condition     = can(regex("^[^$`<>\\\\]{1,100}$", var.status_message))
+    error_message = "status_message : 1 à 100 caractères, sans $ ` < > ni antislash."
+  }
+}

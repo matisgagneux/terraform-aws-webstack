@@ -39,6 +39,7 @@ cat > /usr/share/nginx/html/index.html <<HTML
 <head><meta charset="utf-8"><title>NovaSphere Status - $ENV</title></head>
 <body style="font-family:sans-serif;max-width:40em;margin:3em auto">
   <h1>NovaSphere Status</h1>
+  <p>Statut : <strong>${status_message}</strong></p>
   <p>Environnement : <strong>$ENV</strong></p>
   <p>Instance : $INSTANCE_ID</p>
   <p>Secret chargé : <strong>$LOADED</strong> (empreinte : $FINGERPRINT)</p>

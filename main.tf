@@ -76,9 +76,10 @@ resource "aws_launch_template" "web" {
 
   # Le script reçoit le nom de l'environnement
   user_data = base64encode(templatefile("${path.module}/bootstrap.sh", {
-    project     = var.project
-    environment = var.environment
-    region      = data.aws_region.current.region
+    project        = var.project
+    environment    = var.environment
+    status_message = var.status_message
+    region         = data.aws_region.current.region
   }))
 
   tag_specifications {

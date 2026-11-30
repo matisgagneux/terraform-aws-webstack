@@ -124,3 +124,13 @@ run "refuse_asg_sous_2" {
 
   expect_failures = [var.min_size]
 }
+
+run "refuse_message_avec_html" {
+  command = plan
+
+  variables {
+    status_message = "<script>alert(1)</script>"
+  }
+
+  expect_failures = [var.status_message]
+}
